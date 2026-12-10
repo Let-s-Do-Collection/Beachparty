@@ -5,13 +5,12 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.gameevent.GameEvent.Context;
-import net.satisfy.beachparty.core.registry.ObjectRegistry;
+import net.satisfy.beachparty.core.network.RadioNetworking;
 import net.satisfy.beachparty.core.registry.SoundEventRegistry;
 
 import java.util.List;
@@ -24,6 +23,7 @@ public class RadioBlockEntity extends BlockEntity {
     private int ticks;
     private long tickCount;
     private long startTick;
+    private int currentTrackLengthTicks = 20 * 48;
     public boolean isPlaying;
     private boolean syncedWithClient = false;
 
@@ -35,15 +35,15 @@ public class RadioBlockEntity extends BlockEntity {
         if (!entity.isPlaying || !(level instanceof ServerLevel server)) return;
 
         if (!entity.syncedWithClient) {
-            entity.resendSoundToClient(server);
+            RadioNetworking.sendToTracking(server, pos, true, entity.currentIndex);
             entity.syncedWithClient = true;
         }
 
         entity.ticks++;
         entity.tickCount++;
 
-        if (server.getGameTime() >= entity.startTick + 20 * 60) {
-            entity.stop();
+        if (server.getGameTime() >= entity.startTick + entity.currentTrackLengthTicks) {
+            entity.next(server);
             return;
         }
 
@@ -70,56 +70,55 @@ public class RadioBlockEntity extends BlockEntity {
     }
 
     public void start() {
-        currentIndex = 0;
+        currentIndex = level != null ? level.getRandom().nextInt(TRACKS.size()) : 0;
         play(level);
     }
 
     public void next(Level level) {
-        currentIndex = (currentIndex + 1) % TRACKS.size();
+        if (TRACKS.size() <= 1) {
+            currentIndex = 0;
+        } else {
+            int offset = 1 + level.getRandom().nextInt(TRACKS.size() - 1);
+            currentIndex = (currentIndex + offset) % TRACKS.size();
+        }
         play(level);
     }
 
     public void stop() {
         if (!(level instanceof ServerLevel server)) return;
-        server.levelEvent(1011, worldPosition, 0);
+        RadioNetworking.sendToTracking(server, worldPosition, false, -1);
         server.gameEvent(GameEvent.JUKEBOX_STOP_PLAY, worldPosition, Context.of(getBlockState()));
         isPlaying = false;
         ticks = 0;
         tickCount = 0;
         syncedWithClient = false;
+        setChanged();
     }
 
     private void play(Level level) {
-        stop();
         if (!(level instanceof ServerLevel server)) return;
         if (currentIndex < 0 || currentIndex >= TRACKS.size()) return;
 
+        currentTrackLengthTicks = getTrackDurationTicks();
         isPlaying = true;
         ticks = 0;
         startTick = server.getGameTime();
-
-        Item recordItem = getRecordItemForCurrentTrack();
-        int id = Item.getId(recordItem);
-
-        server.levelEvent(null, 1010, worldPosition, id);
-        server.gameEvent(GameEvent.JUKEBOX_PLAY, worldPosition, Context.of(getBlockState()));
         syncedWithClient = true;
+
+        RadioNetworking.sendToTracking(server, worldPosition, true, currentIndex);
+        server.gameEvent(GameEvent.JUKEBOX_PLAY, worldPosition, Context.of(getBlockState()));
+        setChanged();
     }
 
-    private void resendSoundToClient(ServerLevel server) {
-        Item recordItem = getRecordItemForCurrentTrack();
-        int id = Item.getId(recordItem);
-        server.levelEvent(null, 1010, worldPosition, id);
-    }
-
-    private Item getRecordItemForCurrentTrack() {
+    private int getTrackDurationTicks() {
         return switch (currentIndex) {
-            case 0 -> ObjectRegistry.MUSIC_DISC_BEACHPARTY.get();
-            case 1 -> ObjectRegistry.MUSIC_DISC_CARIBBEAN_BEACH.get();
-            case 2 -> ObjectRegistry.MUSIC_DISC_PRIDELANDS.get();
-            case 3 -> ObjectRegistry.MUSIC_DISC_VOCALISTA.get();
-            case 4 -> ObjectRegistry.MUSIC_DISC_WILD_VEINS.get();
-            default -> ObjectRegistry.OVERGROWN_DISC.get();
+            case 0 -> 20 * 48;  // Beachparty (0:48)
+            case 1 -> 20 * 134; // Caribbean Beach (2:14)
+            case 2 -> 20 * 120; // Pridelands (2:00)
+            case 3 -> 20 * 120; // Vocalista (2:00)
+            case 4 -> 20 * 102; // Wild Veins (1:42)
+            case 5 -> 20 * 217; // Over the Rainbow (3:37)
+            default -> 20 * 240; // 4-minute fallback buffer for custom tracks
         };
     }
 
@@ -136,6 +135,7 @@ public class RadioBlockEntity extends BlockEntity {
 
     @Override
     protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putInt("CurrentIndex", currentIndex);
         tag.putInt("Ticks", ticks);
         tag.putLong("TickCount", tickCount);
