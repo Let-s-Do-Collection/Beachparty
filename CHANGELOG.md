@@ -6,6 +6,7 @@
 * Placed cocktails show their drink as a liquid that sinks smoothly and sloshes with every sip
 * Accessories support on Fabric and NeoForge: Beach Hat, Sunglasses, Rubber Rings, Bikini, Trunks, Swim Wings and Crocs fit into Accessories slots and are rendered there
 * EMI support: Palm Bar and Mini Fridge recipes show up in EMI with their own categories
+* Sandwaves count as sand: they smelt into Glass and work wherever Sand is accepted (thanks to Leirbag)
 
 **Fixed**
 * German translation not loading because the language file was broken
@@ -36,6 +37,8 @@
 * Beach Ball kicks: walk into it to nudge, sprint for a strong kick, sneak to dribble, Right-Click to pass in your look direction, Left-Click to shoot, projectiles knock it away. A named Beach Ball keeps its name when picked up
 * Beach Goal detects the ball across the whole goal, the net catches it and a goal launches three fireworks from the posts that burst above the goal instead of real rockets that could hurt nearby players. Redstone works on every part of the goal
 * Foundation is no longer bundled inside the mod. It is now a separate required download, Modrinth and CurseForge install it automatically
+* Palm Floorboard is now crafted from two Palm Slabs, Palm Torch and Tall Tiki Torch use a Palm Fence instead of Bamboo (thanks to Leirbag)
+* Completed the Russian translation (thanks to MAKAKAIglitch)
 
 ***
 
