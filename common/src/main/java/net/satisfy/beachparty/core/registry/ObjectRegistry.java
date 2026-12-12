@@ -1,7 +1,6 @@
 package net.satisfy.beachparty.core.registry;
 
 import net.satisfy.foundation.banner.BannerSettings;
-import net.satisfy.foundation.banner.CompletionistBannerBlock;
 import net.satisfy.foundation.banner.CompletionistWallBannerBlock;
 import net.satisfy.foundation.block.CabinetBlock;
 import net.satisfy.foundation.util.RegistryUtil;
@@ -150,7 +149,7 @@ public class ObjectRegistry {
             MobEffects.WATER_BREATHING,
             PlatformHelper::getBannerEffectRadius,
             PlatformHelper::getBannerEffectAmplifier);
-    public static final RegistrySupplier<Block> BEACHPARTY_BANNER = registerWithItem("beachparty_banner", () -> new CompletionistBannerBlock(BlockBehaviour.Properties.of().strength(1F).instrument(NoteBlockInstrument.BASS).noCollission().sound(SoundType.WOOD), BANNER_SETTINGS));
+    public static final RegistrySupplier<Block> BEACHPARTY_BANNER = registerWithItem("beachparty_banner", () -> new BeachpartyBannerBlock(BlockBehaviour.Properties.of().strength(1F).instrument(NoteBlockInstrument.BASS).noCollission().sound(SoundType.WOOD), BANNER_SETTINGS));
     public static final RegistrySupplier<Block> BEACHPARTY_WALL_BANNER = registerWithoutItem("beachparty_wall_banner", () -> new CompletionistWallBannerBlock(BlockBehaviour.Properties.of().strength(1F).instrument(NoteBlockInstrument.BASS).noCollission().sound(SoundType.WOOD), BANNER_SETTINGS));
     public static final RegistrySupplier<Item> OVERGROWN_DISC = registerItem("overgrown_disc", () -> new Item(getSettings().stacksTo(1).jukeboxPlayable(SoundEventRegistry.OVER_THE_RAINBOW)));
     public static final RegistrySupplier<Item> MUSIC_DISC_BEACHPARTY = registerItem("music_disc_beachparty", () -> new Item(getSettings().stacksTo(1).jukeboxPlayable(SoundEventRegistry.BEACHPARTY)));

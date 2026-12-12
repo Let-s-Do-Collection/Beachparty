@@ -133,7 +133,7 @@
   "tooltip.beachparty.banner.thankyou_1": "A reward for collecting all Artifacts & Cocktails",
   "tooltip.beachparty.banner.thankyou_2": "When placed:",
   "tooltip.beachparty.banner.thankyou_3": "Thank you for playing Beachparty!",
-  "tooltip.beachparty.banner.thankyou_4": "Grants Water Breathing in a radius of 6 blocks",
+  "tooltip.beachparty.banner.thankyou_4": "Grants Water Breathing in a radius of %s blocks",
   "tooltip.beachparty.effect.item.beachparty.beach_hat": "Reduces Fire Damage by 8%",
   "tooltip.beachparty.effect.item.beachparty.bikini": "Increases Swim Speed by 8%",
   "tooltip.beachparty.effect.item.beachparty.crocs": "Grants the ability to walk on Water while Sprinting",

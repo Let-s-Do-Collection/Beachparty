@@ -143,7 +143,7 @@
   "tooltip.beachparty.banner.thankyou_1": "Uma recompensa por coletar todos os Artefatos e Coqueteis",
   "tooltip.beachparty.banner.thankyou_2": "Quando colocado:",
   "tooltip.beachparty.banner.thankyou_3": "Agradecemos por jogar com o Beachparty!",
-  "tooltip.beachparty.banner.thankyou_4": "Concede Respiração Aquática em um raio de 6 blocos",
+  "tooltip.beachparty.banner.thankyou_4": "Concede Respiração Aquática em um raio de %s blocos",
   "tooltip.beachparty.dyeable": "Pode ser tingido",
   "tooltip.beachparty.effect.item.beachparty.beach_hat": "Reduz Dano de Fogo em 8%",
   "tooltip.beachparty.effect.item.beachparty.bikini": "Aumenta Velocidade de Natação em 8%",

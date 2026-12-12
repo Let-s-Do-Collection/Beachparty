@@ -143,7 +143,7 @@
   "tooltip.beachparty.banner.thankyou_1": "Награда за сбор всех артефактов и коктейлей",
   "tooltip.beachparty.banner.thankyou_2": "При размещении:",
   "tooltip.beachparty.banner.thankyou_3": "Спасибо, что играете с Beachparty!",
-  "tooltip.beachparty.banner.thankyou_4": "Наделяет водным дыханием в радиусе 6 блоков",
+  "tooltip.beachparty.banner.thankyou_4": "Наделяет водным дыханием в радиусе %s блоков",
   "tooltip.beachparty.dyeable": "Окрашиваемый",
   "tooltip.beachparty.effect.item.beachparty.beach_hat": "Уменьшает урон от огня на 8%",
   "tooltip.beachparty.effect.item.beachparty.bikini": "Увеличивает скорость плавания на 8%",

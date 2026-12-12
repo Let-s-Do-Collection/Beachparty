@@ -2,19 +2,17 @@ package net.satisfy.beachparty.core.event;
 
 import com.google.common.base.Suppliers;
 import dev.architectury.event.events.common.TickEvent;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.satisfy.beachparty.client.WearableClientHooks;
 import net.satisfy.beachparty.core.effect.OceanWalkEffect;
@@ -26,7 +24,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class WearableEvents {
-    private static final double RUBBER_RING_SURFACE_SEARCH = 4.0;
+    private static final double RUBBER_RING_FLOAT_DEPTH = 0.6;
     private static final Supplier<List<Item>> RUBBER_RINGS = Suppliers.memoize(() -> List.of(ObjectRegistry.RUBBER_RING_BLUE.get(), ObjectRegistry.RUBBER_RING_PINK.get(), ObjectRegistry.RUBBER_RING_STRIPPED.get(), ObjectRegistry.RUBBER_RING_PELICAN.get(), ObjectRegistry.RUBBER_RING_AXOLOTL.get()));
     private static final Supplier<List<Item>> SWIM_SUITS = Suppliers.memoize(() -> List.of(ObjectRegistry.TRUNKS.get(), ObjectRegistry.BIKINI.get()));
 
@@ -79,26 +77,19 @@ public class WearableEvents {
     private static void tickRubberRing(Player player) {
         if (WearableClientHooks.isJumping(player)) return;
 
+        if (player.onGround() || player.horizontalCollision) return;
+
         double speed = PlatformHelper.getRubberRingSpeedMultiplier();
         Vec3 motion = player.getDeltaMovement();
-        double newY = Math.min(motion.y + 0.01, 0.3);
+        double depth = player.getFluidHeight(FluidTags.WATER);
+        double lift = Mth.clamp((depth - RUBBER_RING_FLOAT_DEPTH) * 0.2, -0.04, 0.06);
+        double newY = Math.min(motion.y * 0.6 + lift, 0.1);
         Vec3 newMotion = motion.multiply(speed, 1, speed).with(Direction.Axis.Y, newY);
         double maxSpeed = 0.17 * speed;
         if (newMotion.horizontalDistance() > maxSpeed) {
             newMotion = newMotion.normalize().scale(maxSpeed).with(Direction.Axis.Y, newY);
         }
         player.setDeltaMovement(newMotion);
-
-        if (player.level().isLoaded(player.blockPosition())) {
-            BlockHitResult hitResult = player.level().clip(new ClipContext(player.position(), player.position().subtract(0, RUBBER_RING_SURFACE_SEARCH, 0), ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, player));
-            if (hitResult.getType() != HitResult.Type.MISS) {
-                BlockPos pos = hitResult.getBlockPos();
-                double targetY = pos.getY();
-                if (player.getY() > targetY + 1.0 && !player.isUnderWater()) {
-                    player.setPos(player.getX(), targetY + 1.0, player.getZ());
-                }
-            }
-        }
 
         Vec3 look = player.getLookAngle();
         Vec3 flatLook = new Vec3(look.x, 0, look.z);

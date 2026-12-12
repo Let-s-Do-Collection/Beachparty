@@ -1,13 +1,10 @@
-![Beachparty](https://lets-do.ch/assets/mod-logos/beachparty.webp)
-
-<br>
-
 <p align="center">
-  <strong>Sunny Shores & Tropical Vibes</strong>
+  <img src="https://lets-do.ch/assets/mod-logos/beachparty.webp" width="60%" alt="Beachparty">
 </p>
 
 <p align="center">
-  <em>The laid-back chapter of the Let's Do collection</em>
+  <strong>Sunny Shores & Tropical Vibes</strong><br>
+  <em>The laid-back chapter of the Let’s Do collection</em>
 </p>
 
 <br>
@@ -16,111 +13,63 @@
   <em>"Catch the sun. Feel the breeze."</em>
 </p>
 
+Beachparty turns your coastline into a summer spot: you put on beachwear, mix cocktails at the Palm Bar and furnish the shore with chairs, towels and parasols.<br>
 <br>
+Build sandcastles, kick a Beach Ball into the goal, freeze ingredients in the Mini Fridge and switch on the radio while the sun goes down.
 
-Get your suncream out, we're going to the beach.
+<br><br>
 
-<br>
+## Beachwear
 
-Beachparty turns your coastline into a vibrant summer escape. Collect stylish trinkets, mix refreshing drinks and build the ultimate seaside hangout.
-
-<br>
-
-Relax. Unwind. Let the tide roll in.
-
-<br>
-
-## Beach Essentials
-
-<br>
-
-- Trunks, bikinis, sunglasses and more collectibles  
-- Many items grant small bonuses to enhance beach life  
-- Wear your summer style with confidence  
-
-<br>
-
-Sun out. Shades on.
-
-<br>
-
-## Build the Perfect Spot
-
-<br>
-
-- Beach chairs in various styles  
-- Tables, palm bar and tropical decor  
-- Perfect building palette for bamboo and coastal builds  
-
-<br>
-
-Design your own shoreline retreat.
+- Beach Hat, Sunglasses, Bikini, Trunks, Crocs, Swim Wings and Rubber Rings
+- Beach Hat and Sunglasses reduce fire damage, Swim Wings halve fall damage
+- Fits into armor slots, Curios, Trinkets and Accessories
 
 <br>
 
 ## Drinks & Tunes
 
-<br>
-
-- Craft refreshing cocktails  
-- Enjoy laid-back beach vibes  
-- A radio that now works seamlessly without disconnecting everyone  
-
-<br>
-
-Turn up the volume. Watch the sunset.
+- A Palm Bar for layering and shaking cocktails
+- Cocktails from coconut, melon, honey, cocoa, pumpkin and sweet berries
+- A Mini Fridge for chilling ingredients
+- A radio for music at the beach
 
 <br>
 
-<p align="center">
-  <strong>Step into the sand.</strong>
-</p>
+## Beach Life
 
-<p align="center">
-  <strong>Raise your glass.</strong>
-</p>
-
-<p align="center">
-  <strong>Stay for the sunset.</strong>
-</p>
+- Beach Balls that bounce, float and roll, and a Beach Goal to score in
+- Floaty Boats for the water
+- Sandcastles
 
 <br>
 
-<p align="center">
-  <em>I wish you lots of fun with this cute little mod.</em>
-</p>
+## Building the Spot
 
-<br>
+- Beach chairs, sun loungers, towels and parasols in any dye color
+- Palm tables, cabinets and the Palm Bar
+- Palm wood for bamboo and coastal builds
+- Palm trees, seashells and sandwaves along the coast
+
+<br><br>
 
 <p align="center">
   <em>Dedicated to MissLilitu</em>
 </p>
 
-<br>
+<br><br>
 
-<div align="center">
-
-# The Let’s Do Collection
-
-<br>
-
-<a href="https://lets-do.ch/mods/">
-  <img src="https://github.com/Let-s-Do-Collection/Let-s-Do-Collection/raw/main/LOGO.png?raw=true" width="350" alt="The Let’s Do Collection">
-</a>
-
-<br>
-
-# Support & Community
-
-</div>
-
-<br>
+<h2 align="center">The Let’s Do Collection</h2>
 
 <p align="center">
-  Let’s Do grows through its community.
+  <a href="https://lets-do.ch/mods/" target="_blank" rel="noopener noreferrer">
+    <img src="https://github.com/Let-s-Do-Collection/Let-s-Do-Collection/raw/main/LOGO.png?raw=true" width="420" alt="The Let’s Do Collection">
+  </a>
 </p>
 
-<br>
+<br><br>
+
+<h2 align="center">Support &amp; Community</h2>
 
 <p align="center">
   <a href="https://github.com/Let-s-Do-Collection/Let-s-Do-Collection">GitHub</a> •

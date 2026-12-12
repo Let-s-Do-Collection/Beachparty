@@ -143,7 +143,7 @@
   "tooltip.beachparty.banner.thankyou_1": "Una ricompensa per aver raccolto tutti i manufatti e i cocktail",
   "tooltip.beachparty.banner.thankyou_2": "Quando piazzato:",
   "tooltip.beachparty.banner.thankyou_3": "Grazie per aver giocato a Beachparty!",
-  "tooltip.beachparty.banner.thankyou_4": "Fornisce Apnea in un raggio di 6 blocchi",
+  "tooltip.beachparty.banner.thankyou_4": "Fornisce Apnea in un raggio di %s blocchi",
   "tooltip.beachparty.dyeable": "Colorabile",
   "tooltip.beachparty.effect.item.beachparty.beach_hat": "Riduce i danni da fuoco del 8%",
   "tooltip.beachparty.effect.item.beachparty.bikini": "Aumenta la velocità di nuoto del 8%",

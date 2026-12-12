@@ -10,7 +10,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -27,6 +26,7 @@ import net.satisfy.beachparty.core.block.BeachParasolBlock;
 import net.satisfy.beachparty.core.registry.ObjectRegistry;
 import net.satisfy.beachparty.core.util.BeachpartyIdentifier;
 import net.satisfy.beachparty.platform.PlatformHelper;
+import net.satisfy.foundation.util.LibUtil;
 import org.jetbrains.annotations.Nullable;
 
 public class CommonEvents {
@@ -60,7 +60,7 @@ public class CommonEvents {
     }
 
     private static boolean isFireDamage(DamageSource source) {
-        return source.is(DamageTypes.IN_FIRE) || source.is(DamageTypes.ON_FIRE) || source.is(DamageTypes.LAVA);
+        return LibUtil.isFire(source);
     }
 
     private static boolean isNearBeachParasol(LivingEntity entity) {

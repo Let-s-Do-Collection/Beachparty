@@ -143,7 +143,7 @@
   "tooltip.beachparty.banner.thankyou_1": "收集所有工藝品與雞尾酒的獎勵",
   "tooltip.beachparty.banner.thankyou_2": "放置時：",
   "tooltip.beachparty.banner.thankyou_3": "感謝您遊玩 Beachparty！",
-  "tooltip.beachparty.banner.thankyou_4": "給予半徑 6 格內的水中呼吸效果",
+  "tooltip.beachparty.banner.thankyou_4": "給予半徑 %s 格內的水中呼吸效果",
   "tooltip.beachparty.dyeable": "可染色",
   "tooltip.beachparty.effect.item.beachparty.beach_hat": "減少 8% 火焰傷害",
   "tooltip.beachparty.effect.item.beachparty.bikini": "提升 8% 游泳速度",

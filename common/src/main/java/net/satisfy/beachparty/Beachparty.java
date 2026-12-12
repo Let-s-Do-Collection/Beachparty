@@ -19,6 +19,7 @@ public class Beachparty {
 
     public static void init() {
         CompostablesRegistry.init();
+        FlammableBlockRegistry.init();
         ObjectRegistry.init();
         EntityTypeRegistry.init();
         TabRegistry.init();
